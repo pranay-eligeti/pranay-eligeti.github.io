@@ -277,7 +277,7 @@
     </article>
 
     <article class="project">
-      <header><h3>Job Market Data Platform</h3><span class="status">Code not yet published</span></header>
+      <header><h3>Job Market Data Platform</h3><span class="status">Public code</span></header>
       <p>Loads public job listings into a PostgreSQL star schema, rejects bad records with a reason and keeps each listing's history.</p>
       <ol class="flow" aria-label="Data flow">
         <li>Four public job APIs</li><li>Raw, as received</li><li>Typed and validated</li><li>Star schema with history</li><li>Reporting views</li>
@@ -292,10 +292,11 @@
           <dt>Limits</dt><dd>One day of real history so far, job-title rules leave about a quarter of listings unclassified, and the Power BI report pages are not built yet.</dd>
         </dl>
       </details>
+      <p><a href="https://github.com/pranay-eligeti/job-market-data-platform">Code on GitHub</a></p>
     </article>
 
     <article class="project">
-      <header><h3>Complaint Routing Model</h3><span class="status">Code not yet published</span></header>
+      <header><h3>Complaint Routing Model</h3><span class="status">Public code</span></header>
       <p>Sends a consumer complaint to the right product team, or to a person when the model is not sure.</p>
       <ol class="flow" aria-label="Model flow">
         <li>Public complaint archives</li><li>Deduplicate, split by date</li><li>Train and compare</li><li>Quality gate</li><li>Routing API</li>
@@ -310,6 +311,7 @@
           <dt>Limits</dt><dd>Rare products score about 0.5. The target was 95% accuracy on routed complaints and it reached 94.6%. A transformer model is coded but not yet trained, and the Docker image is not built.</dd>
         </dl>
       </details>
+      <p><a href="https://github.com/pranay-eligeti/complaint-routing-ml">Code on GitHub</a></p>
     </article>
 
 
