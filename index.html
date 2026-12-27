@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pranay Eligeti · Applied AI &amp; Automation Engineer</title>
+<meta name="description" content="Applied AI and automation engineer: Python, data pipelines and API integration. Projects in LLM evaluation, retrieval and human-approved tool calls. Open to remote work.">
+<meta property="og:title" content="Pranay Eligeti · Applied AI &amp; Automation Engineer">
+<meta property="og:description" content="Python, data pipelines and API integration. AI software that can be checked.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pranay-eligeti.github.io/">
+<link rel="canonical" href="https://pranay-eligeti.github.io/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23115e59'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='14' font-weight='700' text-anchor='middle' fill='white'%3EPE%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg:#f7f8f7; --surface:#ffffff; --ink:#14211f; --muted:#52625f; --line:#dbe3e1;
+    --accent:#115e59; --accent-ink:#ffffff; --tint:#e6f1ef; --shadow:0 1px 2px rgba(16,40,36,.06), 0 8px 24px rgba(16,40,36,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1413; --surface:#141d1c; --ink:#e7efed; --muted:#9fb0ad; --line:#263533; --accent:#5ec4b8; --accent-ink:#062b27; --tint:#14302d; --shadow:none; }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:72px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  a { color:var(--accent); text-underline-offset:3px; }
+  a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; border-radius:4px; }
+  h1,h2,h3 { line-height:1.2; margin:0; text-wrap:balance; }
+  h1 { font-size:clamp(2.1rem,6vw,3.4rem); letter-spacing:-.02em; }
+  h2 { font-size:clamp(1.45rem,3.5vw,1.9rem); letter-spacing:-.01em; }
+  h3 { font-size:1.12rem; }
+  p { margin:0 0 12px; text-wrap:pretty; }
+  ul { margin:0; padding-left:20px; }
+
+  .skip { position:absolute; left:-999px; }
+  .skip:focus { left:12px; top:12px; background:var(--surface); padding:8px 12px; z-index:20; }
+  .topbar { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
+  .topbar .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:56px; }
+  .brand { font-weight:700; color:var(--ink); text-decoration:none; white-space:nowrap; }
+  nav { min-width:0; }
+  nav ul { display:flex; gap:4px; list-style:none; margin:0; padding:0; overflow-x:auto; scrollbar-width:none; }
+  nav a { display:block; padding:8px 10px; color:var(--muted); text-decoration:none; font-size:.93rem; white-space:nowrap; }
+  nav a:hover { color:var(--ink); }
+
+  .hero { padding-top:72px; padding-bottom:48px; }
+  .eyebrow { color:var(--accent); font-weight:700; font-size:.85rem; letter-spacing:.09em; text-transform:uppercase; margin-bottom:14px; }
+  .lede { font-size:1.15rem; color:var(--muted); max-width:62ch; margin-top:18px; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+  .btn { display:inline-block; padding:11px 18px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-weight:600; text-decoration:none; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:1px; margin-top:44px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .facts div { background:var(--surface); padding:16px 18px; }
+  .facts dt { font-size:.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+  .facts dd { margin:4px 0 0; font-weight:600; }
+
+  section { padding:52px 0; border-top:1px solid var(--line); }
+  .section-head { margin-bottom:26px; max-width:64ch; }
+  .section-head p { color:var(--muted); margin-top:8px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; box-shadow:var(--shadow); min-width:0; }
+  .card h3 { margin-bottom:10px; }
+  .card p { color:var(--muted); }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; list-style:none; padding:0; margin-top:12px; }
+  .tags li { background:var(--tint); color:var(--ink); border-radius:6px; padding:2px 9px; font-size:.83rem; }
+
+  .project { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:26px; margin-bottom:18px; box-shadow:var(--shadow); }
+  .project header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 16px; margin-bottom:8px; }
+  .status { font-size:.8rem; border:1px solid var(--line); border-radius:999px; padding:2px 10px; color:var(--muted); white-space:nowrap; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; list-style:none; padding:0; margin:16px 0; }
+  .flow li { border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:.87rem; background:var(--bg); }
+  .flow li + li::before { content:"→"; margin-right:10px; color:var(--accent); }
+  details { border-top:1px solid var(--line); margin-top:14px; padding-top:12px; }
+  summary { cursor:pointer; font-weight:600; color:var(--accent); }
+  details dl { display:grid; grid-template-columns:minmax(110px,150px) 1fr; gap:10px 18px; margin:14px 0 4px; }
+  details dt { font-weight:600; }
+  details dd { margin:0; color:var(--muted); }
+
+  .timeline { list-style:none; padding:0; }
+  .timeline > li { display:grid; grid-template-columns:170px 1fr; gap:8px 24px; padding:20px 0; border-bottom:1px solid var(--line); }
+  .timeline > li:last-child { border-bottom:0; }
+  .when { color:var(--muted); font-size:.92rem; }
+  .timeline ul { margin-top:8px; color:var(--muted); }
+
+  footer { border-top:1px solid var(--line); padding:52px 0 64px; }
+  code { font-size:.92em; background:var(--tint); border-radius:4px; padding:0 4px; }
+  @media (max-width:640px) {
+    .hero { padding-top:44px; }
+    .timeline > li, details dl { grid-template-columns:1fr; }
+    details dd { margin-bottom:6px; }
+    .brand { display:none; }
+    nav a { padding:8px 4px; font-size:.86rem; }
+    nav ul { gap:6px; }
+    .project { padding:20px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Pranay Eligeti</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main id="main">
+<div class="wrap hero" id="top">
+  <p class="eyebrow">Applied AI &amp; Automation Engineer</p>
+  <h1>Pranay Eligeti</h1>
+  <p class="lede">I build AI, automation and data software that can be checked: agents whose actions are approved before they run, answers that cite their page, and models measured against simple baselines. Generative AI, machine learning and data engineering in Python.</p>
+  <div class="actions">
+    <a class="btn primary" href="#projects">View projects</a>
+    <a class="btn" href="https://github.com/pranay-eligeti">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/pranay-eligeti">LinkedIn</a>
+  </div>
+  <dl class="facts">
+    <div><dt>Based in</dt><dd>Mumbai, India</dd></div>
+    <div><dt>Looking for</dt><dd>Remote full-time, part-time, contract or freelance</dd></div>
+    <div><dt>Current work</dt><dd>Remote data and automation, US healthcare operations</dd></div>
+    <div><dt>Studying</dt><dd>B.E. Computer Engineering, graduating March 2027</dd></div>
+  </dl>
+</div>
+
+<section id="expertise">
+  <div class="wrap">
+    <div class="section-head"><h2>What I work on</h2></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Generative and agentic AI</h3>
+        <p>Retrieval-augmented generation, supervised agents, evaluation of model output, and tools that models call under human control.</p>
+        <ul class="tags"><li>RAG</li><li>LLM evaluation</li><li>Model Context Protocol</li><li>OpenAI and Anthropic APIs</li></ul>
+      </div>
+      <div class="card">
+        <h3>Automation and integration</h3>
+        <p>Workflows that replace manual steps, with record matching, validation and recovery when something fails.</p>
+        <ul class="tags"><li>n8n</li><li>Power Automate</li><li>REST APIs</li><li>Webhooks</li><li>CRM integration</li></ul>
+      </div>
+      <div class="card">
+        <h3>Software engineering</h3>
+        <p>Typed Python services with tests and checks that run on every push.</p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>pytest</li><li>mypy</li><li>GitHub Actions</li></ul>
+      </div>
+      <div class="card">
+        <h3>Data engineering and reporting</h3>
+        <p>Star schemas, data quality checks, deduplication pipelines, CRM migration and reporting dashboards.</p>
+        <ul class="tags"><li>SQL</li><li>pandas</li><li>ETL</li><li>Data quality</li><li>Power BI</li></ul>
+      </div>
+      <div class="card">
+        <h3>Machine learning</h3>
+        <p>Text classification and forecasting with time-based splits, honest baselines and recorded limits.</p>
+        <ul class="tags"><li>scikit-learn</li><li>PyTorch</li><li>Transformers</li><li>MLflow</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <p>Each one states what it does, how that is verified and where it falls short.</p>
+    </div>
+
+    <article class="project">
+      <header><h3>Supervised Multi-Agent Workflow</h3><span class="status">Public code</span></header>
+      <p>AI agents read a customer request and propose what to do. Plain code decides what is allowed.</p>
+      <ol class="flow" aria-label="Supervised Multi-Agent Workflow flow">
+        <li>Request</li><li>Supervisor proposes a plan</li><li>Two specialists use tools</li><li>Code checks policy</li><li>Write, or send to a person</li>
+      </ol>
+      <ul class="tags"><li>Python</li><li>Pydantic</li><li>Ollama</li><li>SQLite</li><li>Streamlit</li></ul>
+      <details>
+        <summary>Case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>Support requests need judgement to understand and hard rules to act on. A model should not hold both.</dd><dt>Approach</dt><dd>A supervisor and two specialist agents, all on a small local model, propose intent and findings. Code checks ownership, return policy, stock and price, asks the customer to confirm, makes the write once, and queues unsure or high-value cases for a named reviewer.</dd><dt>Measured</dt><dd>24 of 25 handwritten requests ended correctly, and nothing was written before the customer confirmed. The one miss went to a person.</dd><dt>What I learned</dt><dd>In testing, the returns agent wrongly called a late order returnable in all three requests about it, and code rejected all three.</dd><dt>Limits</dt><dd>Synthetic data, a small handwritten test set and no real sign-in.</dd>
+        </dl>
+      </details>
+      <p><a href="https://github.com/pranay-eligeti/supervised-multi-agent-workflow">Code on GitHub</a></p>
+    </article>
+
+    <article class="project">
+      <header><h3>Hybrid RAG with Page-Level Citations</h3><span class="status">Public code</span></header>
+      <p>Answers from a set of documents and names the page, or says it could not find support.</p>
+      <ol class="flow" aria-label="Hybrid RAG with Page-Level Citations flow">
+        <li>PDF or text pages</li><li>Keyword and embedding search</li><li>Cross-encoder rerank</li><li>Local model answers with quotes</li><li>Quotes checked against the page</li>
+      </ol>
+      <ul class="tags"><li>Python</li><li>BM25</li><li>sentence-transformers</li><li>Ollama</li><li>Streamlit</li></ul>
+      <details>
+        <summary>Case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>For a handbook or policy manual, an unsupported answer is worse than none.</dd><dt>Measured</dt><dd>Reranked search put the right page first for 29 of 30 test questions, against 22 for keyword search and 27 for embeddings alone. It refused 13 of 15 unanswerable questions.</dd><dt>What I learned</dt><dd>A score cut-off that was perfect on development questions refused 23 of 30 good test questions, so it is off. A real quote can still support a wrong answer: two of 30 were wrong.</dd><dt>Limits</dt><dd>A small fictional handbook of 18 pages, and the refusal setting was chosen after seeing the test results.</dd>
+        </dl>
+      </details>
+      <p><a href="https://github.com/pranay-eligeti/hybrid-rag-retrieval-lab">Code on GitHub</a></p>
+    </article>
+
+    <article class="project">
+      <header><h3>LLM Gateway and Observability Dashboard</h3><span class="status">Public code</span></header>
+      <p>One address for every model call, with failover, limits and a record of cost and latency.</p>
+      <ol class="flow" aria-label="LLM Gateway and Observability Dashboard flow">
+        <li>Team key and limits</li><li>Primary model</li><li>Circuit breaker</li><li>Fallback model</li><li>Telemetry and dashboard</li>
+      </ol>
+      <ul class="tags"><li>Python</li><li>Ollama</li><li>Transformers</li><li>Streamlit</li></ul>
+      <details>
+        <summary>Case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>Each application should not have to write its own retries, failover, quotas and cost records.</dd><dt>Measured</dt><dd>In a staged outage the gateway moved to the second model and returned to the first after recovery. A dead primary cost about 2.2 seconds a request until the circuit opened, then under 5 milliseconds.</dd><dt>Limits</dt><dd>Both models run on one laptop, so they share a point of failure. No paid provider was tested. Prices are illustrative.</dd>
+        </dl>
+      </details>
+      <p><a href="https://github.com/pranay-eligeti/llm-smart-fallback-gateway">Gateway code</a> · <a href="https://github.com/pranay-eligeti/llm-cost-latency-dashboard">Dashboard code</a></p>
+    </article>
+
+    <article class="project">
+      <header><h3>MCP Action Gateway</h3><span class="status">Public code</span></header>
+      <p>Lets a model request real actions without trusting it to authorise them.</p>
+      <ol class="flow" aria-label="How an action is approved">
+        <li>Model requests an action</li><li>Gateway checks the allowlist</li><li>A person approves</li><li>Signed, single-use approval</li><li>Delivery and audit log</li>
+      </ol>
+      <ul class="tags"><li>Python</li><li>Model Context Protocol</li><li>SQLite</li><li>n8n webhooks</li></ul>
+      <details>
+        <summary>Case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>The first version let the calling model pass <code>approved=true</code>, so it could authorise its own action.</dd>
+          <dt>What changed</dt><dd>A sensitive action now returns a request id and waits. A person approves it in a separate command. The approval is signed with a key the model never receives, and works once, briefly, for one exact message, mode and destination. Sending is simulated unless live mode is chosen.</dd>
+          <dt>Verification</dt><dd>Tests cover self-approval through the protocol, replay, expiry, forged and altered approvals, concurrent attempts and audit entries. A second pass found that a request approved as a simulation could still run live, and that was fixed.</dd>
+          <dt>Limits</dt><dd>Possession of the key is the only identity check, and an agent with shell access to that key could approve itself.</dd>
+        </dl>
+      </details>
+      <p><a href="https://github.com/pranay-eligeti/mcp-action-gateway">Code on GitHub</a></p>
+    </article>
+
+    <article class="project">
+      <header><h3>AI Evaluation Harness</h3><span class="status">Public code</span></header>
+      <p>Catches a prompt or retriever change that makes answers worse before it ships.</p>
+      <ol class="flow" aria-label="Evaluation flow">
+        <li>Captured outputs</li><li>Retrieval, citation and answer scores</li><li>Compare with baseline</li><li>Quality gate in CI</li>
+      </ol>
+      <ul class="tags"><li>Python</li><li>Pydantic</li><li>pytest</li><li>mypy</li><li>GitHub Actions</li></ul>
+      <details>
+        <summary>Case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>A change to a prompt or retriever can make answers worse without breaking any ordinary test.</dd>
+          <dt>Approach</dt><dd>Score captured outputs on retrieval, citation and answer metrics, compare a candidate run with a baseline case by case, and fail the build when a gate is missed, including when too few cases were scored.</dd>
+          <dt>Verification</dt><dd>Unit, integration and command-line tests run in CI with strict typing, plus a passing and a deliberately failing sample suite.</dd>
+          <dt>Limits</dt><dd>Word overlap cannot measure truth, and model judges have not been calibrated against human labels.</dd>
+        </dl>
+      </details>
+      <p><a href="https://github.com/pranay-eligeti/ai-evaluation-harness">Code on GitHub</a></p>
+    </article>
+
+    <article class="project">
+      <header><h3>RAG Knowledge Assistant</h3><span class="status">Public code</span></header>
+      <p>Answers from your documents, shows where each answer came from and declines when the evidence is weak.</p>
+      <ol class="flow" aria-label="Retrieval flow">
+        <li>Ingest documents</li><li>TF-IDF or dense retrieval</li><li>Score threshold</li><li>Quoted answer with sources</li>
+      </ol>
+      <ul class="tags"><li>Python</li><li>FastAPI</li><li>scikit-learn</li><li>sentence-transformers</li></ul>
+      <details>
+        <summary>Case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>A retrieval assistant should show where an answer came from and say when it does not know.</dd>
+          <dt>Approach</dt><dd>TF-IDF or local dense retrieval, answers quoted from retrieved sentences with their sources, and refusal below a score threshold. A labelled set on Python reference topics is scored by the evaluation harness in CI.</dd>
+          <dt>What I learned</dt><dd>Quoting single sentences reads better than returning whole chunks, but more often misses the key passage.</dd>
+          <dt>Limits</dt><dd>The comparison is preliminary: the test split was seen during development, the set is small and narrow, and its labels have had no second human review.</dd>
+        </dl>
+      </details>
+      <p><a href="https://github.com/pranay-eligeti/rag-knowledge-assistant">Code on GitHub</a></p>
+    </article>
+
+    <article class="project">
+      <header><h3>Job Market Data Platform</h3><span class="status">Code not yet published</span></header>
+      <p>Loads public job listings into a PostgreSQL star schema, rejects bad records with a reason and keeps each listing's history.</p>
+      <ol class="flow" aria-label="Data flow">
+        <li>Four public job APIs</li><li>Raw, as received</li><li>Typed and validated</li><li>Star schema with history</li><li>Reporting views</li>
+      </ol>
+      <ul class="tags"><li>SQL</li><li>PostgreSQL</li><li>Python</li><li>ETL</li><li>Dimensional modelling</li><li>pytest</li></ul>
+      <details>
+        <summary>Case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>Listings from different sources arrive in different shapes, repeat each other, change without notice and sometimes carry impossible values.</dd>
+          <dt>Approach</dt><dd>Python loads each response as received. SQL maps four shapes to one, applies nine validation rules, keeps a type 2 history and runs five quality checks inside the load, so a failed check changes nothing in the warehouse.</dd>
+          <dt>Measured</dt><dd>One real run loaded 2,220 listings in about 10 seconds. It quarantined two impossible salaries, and loading the same day again added no rows. On 3 million generated rows, one index cut a company history query from 151 ms to 0.1 ms. 50 tests run against a real database.</dd>
+          <dt>Limits</dt><dd>One day of real history so far, job-title rules leave about a quarter of listings unclassified, and the Power BI report pages are not built yet.</dd>
+        </dl>
+      </details>
+    </article>
+
+    <article class="project">
+      <header><h3>Complaint Routing Model</h3><span class="status">Code not yet published</span></header>
+      <p>Sends a consumer complaint to the right product team, or to a person when the model is not sure.</p>
+      <ol class="flow" aria-label="Model flow">
+        <li>Public complaint archives</li><li>Deduplicate, split by date</li><li>Train and compare</li><li>Quality gate</li><li>Routing API</li>
+      </ol>
+      <ul class="tags"><li>Python</li><li>scikit-learn</li><li>PyTorch</li><li>MLflow</li><li>FastAPI</li><li>NLP</li></ul>
+      <details>
+        <summary>Case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>Complaints arrive as free text. A wrong team costs time, so an unsure prediction should go to a person.</dd>
+          <dt>Approach</dt><dd>108,025 deduplicated public narratives, split by date so the test is later than the training data. Model, temperature and confidence threshold are chosen on validation only.</dd>
+          <dt>Measured</dt><dd>Macro-F1 0.748 on 24,172 later complaints across 11 products, against 0.712 for a small PyTorch network. It routes 52% without a person, 94.6% of those correctly.</dd>
+          <dt>Limits</dt><dd>Rare products score about 0.5. The target was 95% accuracy on routed complaints and it reached 94.6%. A transformer model is coded but not yet trained, and the Docker image is not built.</dd>
+        </dl>
+      </details>
+    </article>
+
+
+    <article class="project">
+      <header><h3>NYC Ride Demand Forecast</h3><span class="status">Public code</span></header>
+      <p>Predicts hourly taxi pickups for 69 Manhattan zones, one hour and one day ahead.</p>
+      <ol class="flow" aria-label="NYC Ride Demand Forecast flow">
+        <li>12 months of public trips</li><li>Hourly counts by zone</li><li>Lag and calendar features</li><li>Baselines and models</li><li>Dashboard</li>
+      </ol>
+      <ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Streamlit</li></ul>
+      <details>
+        <summary>Case study</summary>
+        <dl>
+          <dt>Measured</dt><dd>Built from 40 million public Manhattan taxi trips. On two later months, gradient boosting reached 12.7% weighted error one hour ahead against 18.1% for the best simple baseline, and 15.6% against 18.1% a day ahead.</dd><dt>Limits</dt><dd>Recorded pickups are not unmet demand. One year of data and one test window.</dd>
+        </dl>
+      </details>
+      <p><a href="https://github.com/pranay-eligeti/nyc-ride-demand-forecast">Code on GitHub</a></p>
+    </article>
+
+    <article class="project">
+      <header><h3>SpecTrace</h3><span class="status">Final-year research, in progress</span></header>
+      <p>Tracing software requirements to code and test evidence. Its source code is not published.</p>
+    </article>
+    <article class="project">
+      <header><h3>More projects</h3><span class="status">Public code</span></header>
+      <ul>
+        <li><strong><a href="https://github.com/pranay-eligeti/read-only-text-to-sql">Read-only text-to-SQL</a>:</strong> 23 of 28 held-out questions correct, behind a guard that blocks writes whatever the model says</li>
+        <li><strong><a href="https://github.com/pranay-eligeti/prompt-regression-evaluator">Prompt regression evaluator</a>:</strong> fails a build when a new prompt is worse than the old one</li>
+        <li><strong><a href="https://github.com/pranay-eligeti/persistent-memory-chatbot">Chatbot with memory you control</a>:</strong> saves only what you ask it to, and removes it when told</li>
+        <li><strong><a href="https://github.com/pranay-eligeti/semantic-notes-search">Semantic notes search</a></strong> and <strong><a href="https://github.com/pranay-eligeti/timestamped-video-summarizer">timestamped transcript summarizer</a>:</strong> run locally</li>
+        <li><strong><a href="https://github.com/pranay-eligeti/seismic-activity-forecast-lab">Seismic activity lab</a>:</strong> compares models with historical rates; not earthquake prediction</li>
+        <li><strong><a href="https://github.com/pranay-eligeti/rocket-landing-rl-simulator">2D lander simulation</a>:</strong> reinforcement learning matched, but did not beat, a tuned classical controller</li>
+        <li><strong><a href="https://github.com/pranay-eligeti/open-source-image-captioner">Offline image captioner</a>:</strong> runs a pretrained model on a CPU</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head"><h2>Experience</h2></div>
+    <ol class="timeline">
+      <li>
+        <div class="when">Aug 2026 to present<br>Remote</div>
+        <div>
+          <h3>Outreach Analyst, Pure Medical Group LLC / 24/7 DCT</h3>
+          <ul>
+            <li>Designed and rebuilt a multi-state outreach CRM and migrated its legacy data with deduplication and exception review</li>
+            <li>Built a multi-stage Python data-quality pipeline and repeatable public-source acquisition with n8n</li>
+            <li>Developed API-driven dashboards and React/SharePoint reporting views</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="when">Jun 2025 to Jul 2026<br>Remote</div>
+        <div>
+          <h3>Data Coordinator, Pure Medical Group LLC / 24/7 DCT</h3>
+          <ul>
+            <li>Automated reporting and follow-up with n8n, REST APIs, Google Apps Script, Power Automate and Mautic</li>
+            <li>Built AI-assisted document extraction with Python and LLMs, and intake automation with Playwright</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="when">2026<br>Project-based</div>
+        <div>
+          <h3>Freelance Automation and CRM Developer</h3>
+          <ul>
+            <li>Built an AI-assisted conversation workflow with intent routing and escalation</li>
+            <li>Connected lead-capture forms to a CRM through webhooks</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="when">2024 to 2025</div>
+        <div>
+          <h3>Earlier roles</h3>
+          <ul>
+            <li>Admin Assistant, HI TECH Metal and Tubes (Jan to May 2025)</li>
+            <li>Data Intern, Railofy (May to Dec 2024)</li>
+            <li>Data Scientist Intern, InternsElite (Jul to Oct 2024)</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head"><h2>Education and development</h2></div>
+    <div class="grid">
+      <div class="card">
+        <h3>B.E. Computer Engineering</h3>
+        <p>Indala College of Engineering, University of Mumbai. Expected March 2027.</p>
+      </div>
+      <div class="card">
+        <h3>Courses and certificates</h3>
+        <ul>
+          <li>Develop Generative AI Applications: Get Started (IBM, Coursera)</li>
+          <li>Build RAG Applications: Get Started (IBM, Coursera)</li>
+          <li>Data Science Certificate of Training, InternsElite (2024)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Currently developing</h3>
+        <p>Further depth in deep learning and MLOps, with coursework in TensorFlow, Keras and LangGraph, including the Complete Data Science, Machine Learning, DL and NLP Bootcamp (Udemy, in progress).</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="lede">I am open to remote roles in AI engineering, automation, data and Python development. Message me on LinkedIn.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://www.linkedin.com/in/pranay-eligeti">Message on LinkedIn</a>
+      <a class="btn" href="https://github.com/pranay-eligeti">See my GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
